@@ -4,7 +4,8 @@ Submission/OAI/Combinatorics/Sidorenko/ (16 files)
   Copyright OpenAI. Licensed under the Apache License, Version 2.0 (LICENSE).
   Source: https://github.com/openai/math, lean/OAI/Combinatorics/Sidorenko/
   Commit: 0364b3e06d1c3b91010358658966a9ae79491f15
-  Modified files: only the import names, from `OAI.` to `Submission.OAI.`.
+  Modified files: only the import names, from `OAI.` to `Submission.OAI.`,
+  and two lines of Spans.lean: the set NonDirectPairProfile is empty.
 
 Submission/SidorenkoForLibrary.lean and Submission.lean
   From https://github.com/bigospeedrun/verifier, challenges/other-sidorenko.

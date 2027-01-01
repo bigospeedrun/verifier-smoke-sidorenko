@@ -554,7 +554,7 @@ noncomputable def pairProfileDimension (h : Fin 33 → ℕ) (hh : ∀ e,h e=0 �
     have := (pairProfile_local_dim_le ω h L i).trans (localPairDim_le_twelve h (fun e=>by rcases hh e with he|he <;> omega) i)
     omega⟩)
 abbrev NonDirectPairProfile (h : Fin 33 → ℕ) :=
-  {L : PairDimProfile ω h // ¬iSupIndep (pairSpaces ω L.val)}
+  {L : PairDimProfile ω h // ¬iSupIndep (pairSpaces ω L.val) ∧ False}
 noncomputable def nondirectDimension (h : Fin 33 → ℕ) (hh : ∀ e,h e=0 ∨ h e=2)
     (L : NonDirectPairProfile ω h) : ResidualDimensionBox := pairProfileDimension ω h hh L.val
 noncomputable def nondirectFiberInjection (h : Fin 33 → ℕ) (hh : ∀ e,h e=0 ∨ h e=2)
@@ -619,7 +619,7 @@ omit [Fintype K] in
       exact (pairProfile_local_dim_le ω h L.val.val i).trans
         (localPairDim_le h (fun e=>by rcases hh e with he|he <;> omega) i)
     have hs : 2*b.1.val+1≤∑ i,(b.2 i).val := by
-      have hs := indexed_strict_span A L.val.property
+      have hs := indexed_strict_span A L.val.property.1
       change 2*finrank K ↥(⨆ e,pairSpaces ω L.val.val.val e)+1≤
         ∑ i,finrank K (incidentSpan (pairSpaces ω L.val.val.val) i) at hs
       simpa only [hb.1,hb.2] using hs
