@@ -17,8 +17,8 @@ number `h e`, 0 or 2, is the dimension of the intersection on the pair `e`, and 
 factor `q ^ (∑ e, h e)` is the center gain. The constant `A D` may depend on `D` only. A smaller `C` is better. `C` is a whole number: with
 fractions, one bound for `D ≥ n + 1` would give `n + 1/2`, `n + 1/3` and so on without end. -/
 def Bound (C : ℕ) : Prop :=
-  ∃ A : ℕ → ℝ, ∀ (K E : Type) [Field K] [Fintype K] [AddCommGroup E] [Module K E] [Finite E]
-    (ω : LinearMap.BilinForm K E), (1 + 1 : K) ≠ 0 → ω.IsAlt → ω.Nondegenerate →
+  ∀ (K E : Type) [Field K] [Fintype K] [AddCommGroup E] [Module K E] [Finite E]
+    (ω : LinearMap.BilinForm K E), ∃ A : ℕ → ℝ, (1 + 1 : K) ≠ 0 → ω.IsAlt → ω.Nondegenerate →
     ∀ D : ℕ, 2 * D = finrank K E → C ≤ D →
     ∀ h : Fin 33 → ℕ, (∀ e, h e = 0 ∨ h e = 2) → (∀ e, separationCount e = 1 ∨ h e = 0) →
       (Nat.card (NonDirectPairProfile ω h) : ℝ) * (Fintype.card K : ℝ) ^ (∑ e, h e) ≤
@@ -33,8 +33,9 @@ theorem bound_of_openai (C : ℕ) (c : ℝ)
         (Nat.card (NonDirectPairProfile ω h) : ℝ) * (Fintype.card K : ℝ) ^ ((2 / 3 : ℝ) * ∑ e : Fin 33, triangular (h e)) ≤
           c * (lagrangianConstant D) ^ 13 * (Nat.card (SymplecticLagrangian ω) : ℝ) ^ 13 *
             (Fintype.card K : ℝ) ^ (-(D : ℝ) + C)) : Bound C := by
+  intro K E _ _ _ _ _ ω
   refine ⟨fun D => c * (lagrangianConstant D) ^ 13, ?_⟩
-  intro K E _ _ _ _ _ ω h2 ha hω D hD hCD h hh hs
+  intro h2 ha hω D hD hCD h hh hs
   have hg : (2 / 3 : ℝ) * ∑ e, triangular (h e) = ((∑ e, h e : ℕ) : ℝ) := by
     rw [Finset.mul_sum, Nat.cast_sum]
     apply Finset.sum_congr rfl
